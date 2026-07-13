@@ -59,6 +59,11 @@ def actualizar_precio(codigo, nuevo_precio):
 
 def agregar_pelicula(codigo, titulo, genero, duracion, clasificacion, idioma, es_3d, precio, cupos):
     NewCodigo=input("ingrese el codigo de la nueva pelicula Ej P108: ")
+    for id , codigo in peliculas.items():
+        if codigo==NewCodigo:
+            if NewCodigo==codigo:
+                NewCodigo[id][1].append==codigo
+    INGcodigo=input("ingrese el codigo de la pelicula: ")
     if NewCodigo==codigo:
         NewCodigo.strip("")
     NewTitulo=input("ingrese el titulo de la nueva pelicula: ")
@@ -66,14 +71,44 @@ def agregar_pelicula(codigo, titulo, genero, duracion, clasificacion, idioma, es
         NewTitulo.strip("")
     NewGenero=input("ingrese el genero de la nueva pelicula: ")
     if NewGenero==genero:
-        NewGenero.strip
+        NewGenero.strip("")
     NewDuracion=int(input("ingrese la duacion de la nueva pelicula: "))
     if NewDuracion==duracion:
-    NewClasif =input("ingrese la clasificacion de la nueva pelicula: ")
+        NewDuracion
+    NewClasif=input("ingrese la clasificacion de la nueva pelicula: ")
     if NewClasif != "A":
         print("Solo puede usar las clasificaciones correspondientes")
+    if NewClasif != "B":
+        print("Solo puede usar las clasificaciones correspondientes")
+    if NewClasif!= "C":
+        print("Solo puede usar las clasificaciones correspondientes")
+    else:
+        print("Se ha agragado la nueva pelicula")
     
 
 
 def eliminar_pelicula(codigo):
-    ELEcodigo=("ingrese el codigo de la peli a eliminar")
+        ELEcodigo=("ingrese el codigo de la peli a eliminar: ")
+        if ELEcodigo==codigo:
+            del codigo(peliculas)
+            del codigo(cartelera)
+        if ELEcodigo!=codigo:
+            print("debe ser ingesar el mismo codigo")
+while True:
+    Menu()
+    op=int(input("ingrese un opcion: "))
+    match op:
+        case 1:
+            busqueda=input("Ingrese el genero que busca: ")
+            cupos_genero(peliculas, busqueda)
+        case 2:
+            p_min=int(input("ingrese el precio minimo: "))
+            p_max=int(input("ingrese el precio maximo: "))
+            busqueda_precio(p_min, p_max)
+        case 3:
+            agregar_pelicula()
+        case 4:
+            eliminar_pelicula()
+        case 5:
+        case 6:
+        case _:
